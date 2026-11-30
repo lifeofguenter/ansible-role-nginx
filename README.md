@@ -12,7 +12,7 @@ None
 
 ```yaml
 
-nginx_version: 1.30.7
+nginx_version: 1.30.8
 
 nginx_user: www-data
 nginx_group: www-data

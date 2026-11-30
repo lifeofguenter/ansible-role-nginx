@@ -1,4 +1,4 @@
-# conf/mime.types from nginx 1.30.7, indented by two spaces, with two
+# conf/mime.types from nginx 1.30.8, indented by two spaces, with two
 # additions: .log is served as text/plain and .otf as font/otf.
 
 types {
