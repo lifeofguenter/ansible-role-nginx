@@ -45,6 +45,8 @@
     nginx_compile_modsecurity: --add-dynamic-module=/tmp/ModSecurity-nginx-v{{ nginx_modsecurity_version }}
   when: "'http_modsecurity' in nginx_load_modules"
 
+# nginx.org and GitHub drop a connection now and then: each download below
+# is tried again before it fails the run.
 - name: Fetch sources
   ansible.builtin.unarchive:
     src: "{{ item }}"
@@ -52,6 +54,10 @@
     remote_src: true
   with_items:
     - https://nginx.org/download/nginx-{{ nginx_version }}.tar.gz
+  register: nginx_fetch_sources
+  until: nginx_fetch_sources is succeeded
+  retries: 3
+  delay: 10
 
 - name: Cleanups
   ansible.builtin.file:
@@ -78,6 +84,10 @@
     - "https://github.com/owasp-modsecurity/ModSecurity-nginx/releases/download/\
         v{{ nginx_modsecurity_version }}/ModSecurity-nginx-v{{ nginx_modsecurity_version }}.tar.gz"
     - https://github.com/nginx/njs/archive/refs/tags/{{ nginx_njs_version }}.tar.gz
+  register: nginx_download_modules
+  until: nginx_download_modules is succeeded
+  retries: 3
+  delay: 10
 
 - name: Fetch brotli
   ansible.builtin.git:
@@ -87,6 +97,10 @@
     update: true
     depth: 1
     version: '{{ nginx_brotli_version }}'
+  register: nginx_fetch_brotli
+  until: nginx_fetch_brotli is succeeded
+  retries: 3
+  delay: 10
 
 - name: Create brotli/out
   ansible.builtin.file:
