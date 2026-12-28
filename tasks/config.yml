@@ -67,7 +67,7 @@
   notify: nginx_restart
 
 - name: Add default vhost config
-  ansible.builtin.copy:
+  ansible.builtin.template:
     force: false
     src: vhost.conf
     dest: /etc/nginx/vhosts/default.conf
