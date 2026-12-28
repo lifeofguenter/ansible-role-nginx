@@ -24,7 +24,7 @@ nginx_brotli_version: master
 nginx_headers_more_version: "0.42"
 nginx_fancyindex_version: 0.6.0
 nginx_geoip2_version: 3.4
-nginx_modsecurity_version: 1.0.5
+nginx_modsecurity_version: 1.0.6
 nginx_njs_version: 1.0.3
 
 # config defaults
@@ -41,6 +41,10 @@ nginx_resolvers:
   - 8.8.8.8
 
 nginx_resolver_timeout: 2s
+
+# the default vhost also listens on [::]:80; on when the host has an IPv6
+# address
+nginx_ipv6: "{{ ansible_facts.all_ipv6_addresses | default([]) | length > 0 }}"
 
 nginx_compile_modsecurity: ''
 
